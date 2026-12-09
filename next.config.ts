@@ -1,3 +1,4 @@
+// Raíz del proyecto
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -14,6 +15,17 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    // Lista de servidores desde donde se permite cargar imágenes.
+    // Se debe ser específico: solo este dominio y solo https.
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "i.pravatar.cc",
+        pathname: "/**"
+      }
+    ],
   },
 };
 
