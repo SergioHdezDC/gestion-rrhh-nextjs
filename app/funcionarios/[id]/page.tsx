@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { obtenerFuncionario, obtenerFuncionarios } from "@/app/lib/funcionarios";
@@ -32,10 +33,22 @@ export default async function PerfilPage({ params }: PageProps<"/funcionarios/[i
             </Link>
 
             <section className="mt-6 rounded-xl border p-6">
-                <h1 className="text-2xl font-bold">
-                    {funcionario.nombres} {funcionario.primerApellido} {funcionario.segundoApellido}
-                </h1>
-                <p>{funcionario.cargo}</p>
+                <div>
+                    <Image
+                        src={funcionario.foto}
+                        alt={`Foto de ${funcionario.nombres} ${funcionario.primerApellido}`}
+                        width={120}
+                        height={120}
+                        className="rounded-full object-cover"
+                        loading="eager"
+                    />
+                    <div>
+                        <h1 className="text-2xl font-bold">
+                            {funcionario.nombres} {funcionario.primerApellido} {funcionario.segundoApellido}
+                        </h1>
+                        <p>{funcionario.cargo}</p>
+                    </div>
+                </div>
                 <dl>
                     <Dato etiqueta="RUT" valor={funcionario.rut} />
                     <Dato etiqueta="Departamento" valor={funcionario.departamento} />
